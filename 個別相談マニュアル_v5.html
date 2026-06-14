@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個別相談担当者マニュアル｜BAKUHATSU</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap');
+
+  :root {
+    --navy: #0F2546;
+    --navy-mid: #1B365D;
+    --coral: #E85D3A;
+    --coral-light: #FFF0EC;
+    --green: #1A7A4A;
+    --green-light: #EBF7F1;
+    --amber: #B8720A;
+    --amber-light: #FFF8EC;
+    --purple: #6B3FA0;
+    --purple-light: #F5F0FF;
+    --gray: #5a6470;
+    --gray-light: #8A95A0;
+    --bg: #F2F5F9;
+    --white: #ffffff;
+    --line: #D6DBE4;
+    --line-light: #EAECF0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: #1c2530;
+    font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== LAYOUT ===== */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ===== SIDEBAR NAV ===== */
+  .sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 24px 0 40px;
+  }
+
+  .sidebar-logo {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-bottom: 16px;
+  }
+  .sidebar-logo .brand {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--coral);
+    letter-spacing: .1em;
+    margin-bottom: 4px;
+  }
+  .sidebar-logo .title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  .nav-section {
+    padding: 8px 20px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,.4);
+    letter-spacing: .1em;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,.75);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+    cursor: pointer;
+  }
+  .nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,.07);
+    color: #fff;
+    border-left-color: var(--coral);
+  }
+  .nav-item .nav-icon { font-size: 15px; flex-shrink: 0; }
+
+  /* ===== MAIN ===== */
+  .main { flex: 1; min-width: 0; }
+
+  /* ===== TOP HEADER ===== */
+  .top-header {
+    background: var(--navy);
+    padding: 32px 40px 28px;
+    border-bottom: 3px solid var(--coral);
+  }
+  .top-header .badge {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 14px;
+    border-radius: 20px;
+    letter-spacing: .08em;
+    margin-bottom: 12px;
+  }
+  .top-header h1 {
+    font-size: 24px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+  .top-header .sub { font-size: 13px; color: rgba(255,255,255,.6); }
+
+  /* ===== SECTION ===== */
+  .section {
+    display: none;
+    padding: 32px 40px 52px;
+    max-width: 860px;
+  }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--line);
+  }
+  .section-header .s-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+  .section-header .s-desc {
+    font-size: 12.5px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    border-left: 4px solid var(--coral);
+    padding-left: 10px;
+    margin-bottom: 14px;
+  }
+  .card-title.green { border-left-color: var(--green); }
+  .card-title.amber { border-left-color: var(--amber); }
+  .card-title.purple { border-left-color: var(--purple); }
+  .card-title.navy { border-left-color: var(--navy-mid); }
+
+  /* ===== STEP LIST ===== */
+  .step-list { display: flex; flex-direction: column; gap: 0; }
+  .step-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-badge.navy { background: var(--navy-mid); }
+  .step-badge.coral { background: var(--coral); }
+  .step-badge.green { background: var(--green); }
+  .step-badge.amber { background: var(--amber); }
+  .step-badge.purple { background: var(--purple); }
+  .step-content { font-size: 13px; color: var(--gray); line-height: 1.7; }
+  .step-content b { color: var(--navy); }
+  .step-content .note { font-size: 11.5px; color: var(--coral); margin-top: 4px; }
+
+  /* ===== MESSAGE EXAMPLES ===== */
+  .msg-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line-light);
+    margin-bottom: 10px;
+  }
+  .msg-header {
+    padding: 7px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .msg-body {
+    background: #FAFBFD;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--navy);
+    line-height: 1.9;
+    white-space: pre-wrap;
+  }
+
+  /* ===== PATTERN BADGES ===== */
+  .pattern-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 14px;
+    background: #FAFBFD;
+    border-radius: 8px;
+    border: 1px solid var(--line-light);
+    margin-bottom: 8px;
+  }
+  .pattern-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .pattern-text { font-size: 13px; color: var(--gray); line-height: 1.65; }
+  .pattern-text b { color: var(--navy); }
+
+  /* ===== QUICK REF TABLE ===== */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ref-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+  }
+  .ref-table th:first-child { border-radius: 6px 0 0 0; }
+  .ref-table th:last-child { border-radius: 0 6px 0 0; }
+  .ref-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line-light);
+    color: var(--gray);
+    vertical-align: top;
+  }
+  .ref-table td b { color: var(--navy); }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table tr:nth-child(even) td { background: #FAFBFD; }
+
+  /* ===== INFO BOX ===== */
+  .info-box {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .info-box.coral { background: var(--coral-light); border-left: 4px solid var(--coral); color: #7a2000; }
+  .info-box.coral b { color: var(--coral); }
+  .info-box.green { background: var(--green-light); border-left: 4px solid var(--green); color: #0e3d20; }
+  .info-box.green b { color: var(--green); }
+  .info-box.amber { background: var(--amber-light); border-left: 4px solid var(--amber); color: #5a3a00; }
+  .info-box.amber b { color: var(--amber); }
+  .info-box.navy { background: #EEF3FA; border-left: 4px solid var(--navy-mid); color: var(--navy); }
+  .info-box.purple { background: var(--purple-light); border-left: 4px solid var(--purple); color: #3a1a60; }
+
+  /* ===== TIMELINE ===== */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+  }
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 52px;
+    flex-shrink: 0;
+  }
+  .tl-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--coral);
+    flex-shrink: 0;
+    margin-top: 18px;
+    z-index: 1;
+  }
+  .tl-dot.green { background: var(--green); }
+  .tl-dot.navy { background: var(--navy-mid); }
+  .tl-line {
+    width: 2px;
+    flex: 1;
+    background: var(--line);
+    margin: 2px 0;
+  }
+  .tl-item:last-child .tl-line { display: none; }
+  .tl-right {
+    flex: 1;
+    padding: 12px 0 20px 12px;
+  }
+  .tl-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--coral);
+    margin-bottom: 3px;
+  }
+  .tl-time.navy { color: var(--navy-mid); }
+  .tl-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 12.5px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* ===== REWARD CARDS ===== */
+  .reward-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .reward-card {
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .reward-card.green { background: var(--green-light); border: 1.5px solid #6EA88C; }
+  .reward-card.purple { background: var(--purple-light); border: 1.5px solid #9B7CC8; }
+  .reward-card.gray { background: #F4F6F8; border: 1.5px solid var(--line); }
+  .reward-card .rc-type { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; margin-bottom: 6px; }
+  .reward-card.green .rc-type { color: var(--green); }
+  .reward-card.purple .rc-type { color: var(--purple); }
+  .reward-card.gray .rc-type { color: var(--gray-light); }
+  .reward-card .rc-name { font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .reward-card .rc-amount { font-size: 26px; font-weight: 900; line-height: 1.1; margin-bottom: 6px; }
+  .reward-card.green .rc-amount { color: var(--green); }
+  .reward-card.purple .rc-amount { color: var(--purple); }
+  .reward-card.gray .rc-amount { color: var(--gray); font-size: 22px; }
+  .reward-card .rc-note { font-size: 11px; color: var(--gray-light); line-height: 1.5; }
+
+  /* ===== PLAN TABLE ===== */
+  .plan-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .plan-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .plan-table th:first-child { text-align: left; border-radius: 6px 0 0 0; }
+  .plan-table th.purple-th { background: #2a1a40; color: #C9ADFF; border-radius: 0 6px 0 0; }
+  .plan-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line-light);
+    color: var(--gray);
+    text-align: center;
+  }
+  .plan-table td.label-col { text-align: left; font-weight: 600; background: #FAFBFD; }
+  .plan-table td.purple-col { background: #F7F3FF; color: var(--purple); font-weight: 600; }
+  .plan-table tr:last-child td { border-bottom: none; }
+
+  /* ===== NOTE ===== */
+  .note-box {
+    padding: 11px 14px;
+    background: var(--amber-light);
+    border-radius: 8px;
+    border: 1px solid #F0D090;
+    font-size: 12.5px;
+    color: #5a3a00;
+    line-height: 1.7;
+    margin-top: 14px;
+  }
+
+  /* ===== LINK BUTTON ===== */
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: opacity .15s;
+  }
+  .link-btn:hover { opacity: .85; }
+  .link-btn.coral { background: var(--coral); }
+  .link-btn.green { background: var(--green); }
+
+  /* ===== ZOOM LINKS ===== */
+  .zoom-card {
+    background: #EEF3FA;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border: 1px solid #9DB8D9;
+  }
+  .zoom-date {
+    background: var(--navy-mid);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .zoom-details { font-size: 12.5px; color: var(--gray); line-height: 1.7; }
+  .zoom-details a { color: var(--navy); font-weight: 700; word-break: break-all; }
+  .zoom-details b { color: var(--navy); }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box {
+    background: linear-gradient(135deg, #0F2546 0%, #1B4070 100%);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .highlight-box h3 { font-size: 16px; font-weight: 900; margin-bottom: 10px; }
+  .highlight-box p { font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.8; }
+  .highlight-box p b { color: #FFD580; }
+
+  /* ===== GRID 2 ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* ===== BUFFER GRID ===== */
+  .buffer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .buffer-cell {
+    text-align: center;
+    border-radius: 10px;
+    padding: 14px 10px;
+    border: 1px solid var(--line);
+  }
+  .buffer-cell .bc-label { font-size: 10px; font-weight: 700; letter-spacing: .05em; margin-bottom: 6px; }
+  .buffer-cell .bc-num { font-size: 28px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .buffer-cell .bc-sub { font-size: 11px; color: var(--gray-light); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    .sidebar { display: none; }
+    .section { padding: 20px 16px 40px; }
+    .top-header { padding: 20px 16px; }
+    .reward-grid, .grid-2, .buffer-grid { grid-template-columns: 1fr; }
+    .top-header h1 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">BAKUHATSU</div>
+      <div class="title">個別相談担当<br>してくださるみなさんへ</div>
+    </div>
+
+    <div class="nav-section">基本情報</div>
+    <a class="nav-item active" onclick="showSection('overview')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">01</span>担当者の役割と目的
+    </a>
+    <a class="nav-item" onclick="showSection('seminar')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">02</span>勉強会の概要を知る
+    </a>
+    <a class="nav-item" onclick="showSection('schedule')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">03</span>6月スケジュール
+    </a>
+
+    <div class="nav-section" style="margin-top:8px;">業務フロー</div>
+    <a class="nav-item" onclick="showSection('flow')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">04</span>当日の対応フロー
+    </a>
+    <a class="nav-item" onclick="showSection('aftercare')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">05</span>アフターフォロー
+    </a>
+    <a class="nav-item" onclick="showSection('line')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">06</span>LINE操作マニュアル
+    </a>
+
+    <div class="nav-section" style="margin-top:8px;">緊急対応</div>
+    <a class="nav-item" onclick="showSection('change')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">07</span>担当者変更の手順
+    </a>
+
+    <div class="nav-section" style="margin-top:8px;">成約率アップ</div>
+    <a class="nav-item" onclick="showSection('closing_flow')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">08</span>面談10STEPフロー
+    </a>
+    <a class="nav-item" onclick="showSection('closing_talk')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">09</span>トーク例
+    </a>
+    <a class="nav-item" onclick="showSection('closing_rules')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">10</span>その他のルール
+    </a>
+
+    <div class="nav-section" style="margin-top:8px;">報酬・プラン</div>
+    <a class="nav-item" onclick="showSection('reward')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">11</span>報酬体系
+    </a>
+    <a class="nav-item" onclick="showSection('plan')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">12</span>ご案内プラン一覧
+    </a>
+    <a class="nav-item" onclick="showSection('calendar')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">13</span>カレンダー設定
+    </a>
+
+    <div class="nav-section" style="margin-top:8px;">クイックアクセス</div>
+    <a class="nav-item" onclick="showSection('links')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">14</span>各種リンク集
+    </a>
+    <a class="nav-item" onclick="showSection('payment')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">15</span>決済リンク・支払い案内
+    </a>
+    <a class="nav-item" onclick="showSection('faq')">
+      <span class="nav-icon" style="font-style:normal;font-weight:700;font-size:11px;min-width:18px;">16</span>よくある質問 FAQ
+    </a>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- TOP HEADER -->
+    <div class="top-header">
+      <div class="badge">個別相談チーム 担当者向け</div>
+      <h1>個別相談担当してくださるみなさんへ</h1>
+      <div class="sub">YouTubeスクール BAKUHATSU ／ 2026年6月〜 毎週開催</div>
+    </div>
+
+    <!-- ===== 1. 役割と目的 ===== -->
+    <div id="sec-overview" class="section active">
+      <div class="section-header">
+        <div class="s-icon" style="background:#FFF0EC;">🎯</div>
+        <div>
+          <h2>担当者の役割と目的</h2>
+          <div class="s-desc">個別相談者として何をすべきか、なぜそれが大事かを理解する</div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h3>🔑 担当者の最重要ミッション</h3>
+        <p>個別相談は<b>「成約」を最大化すること</b>が目的です。<br>
+        面談・アフターフォロー・決済リンク送付を一貫して担当することで、参加者が「この人なら信頼できる」と感じ、成約につながります。担当者として名前・顔を出すこと、そして面談後のひと言が成約の大きな分岐点になります。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📌 担当者がやること（全体像）</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">① 事前リサーチ</div>
+            <div class="step-content">面談前に、担当する相談者さんの<b>YouTubeチャンネルや状況を確認・リサーチ</b>しておく。「見てきましたよ」のひと言が信頼感につながります。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">② 環境チェック</div>
+            <div class="step-content">面談開始前に<b>Google Meetのリンク接続・カメラ・マイク・背景・逆光・服装</b>を確認する（詳細は当日の対応フローを参照）。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">③ 面談対応</div>
+            <div class="step-content">勉強会の翌日・翌々日に実施。<b>1枠90分の面談</b>を担当します。Googleカレンダーで予約が自動で入る仕組みです。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">④ 決済リンク送付</div>
+            <div class="step-content"><b>面談中に決済いただくのが最も成約率が高い。</b>「入ります！」→ 面談中にその場でリンクを送り、決済まで完了してもらう。前向きだった方は終了直後に送付。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">⑤ 面談後のお礼・フォロー</div>
+            <div class="step-content">面談終了後に<b>担当者として名前を出したお礼メッセージ</b>をLINEで送る。検討中の方には温かいひと言が成約の後押しになります。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">⑥ Cプラン引き継ぎ</div>
+            <div class="step-content">企業・法人・コンサル希望者は<b>立山の個別相談へご案内</b>。成約した場合はボーナス報酬が加算されます。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title coral">💡 なぜ「アフターフォロー込み」なのか</div>
+        <div class="info-box coral" style="margin-bottom:10px;">
+          個別相談とアフターフォローは<b>セットで成り立ちます</b>。直接話した担当者だからこそ、参加者の状況・悩み・温度感を知っている。その人に合わせたメッセージが、決断の後押しになります。
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge coral">理由1</div>
+            <div class="step-content">面談で話した内容を踏まえたメッセージは<b>返信率が高い</b>。「あの時おっしゃっていた〇〇が印象的でした」のひと言が大きな差になります。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">理由2</div>
+            <div class="step-content">担当者として<b>名前を出すこと</b>で参加者に安心感と信頼感が生まれます。「〇〇担当の△△です」というひと言が成約に直結します。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">理由3</div>
+            <div class="step-content">欲しいと思ったタイミング・必要な情報だけを届けることで、参加者の判断が前に進みます。<b>決済リンクも相手に合わせて送付</b>してください。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box amber">
+        💡 <b>毎週対応しなくて大丈夫です。</b>予定が合う週だけ入ってください。入った週は「成約率が高い2日間」に集中できるので、同じ時間でも成果が出やすい仕組みになっています。
+      </div>
+    </div>
+
+    <!-- ===== 2. 勉強会の概要 ===== -->
+    <div id="sec-seminar" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#EEF3FA;">📚</div>
+        <div>
+          <h2>勉強会の概要を知る</h2>
+          <div class="s-desc">どんな勉強会か・参加者はどんな状態か・個別相談に来る流れを把握する</div>
+        </div>
+      </div>
+
+      <div class="info-box navy">
+        参加者がどんな体験をしてきたかを知ることで、面談での共感や声がけが変わります。ぜひ読んでおいてください。
+      </div>
+
+      <div class="info-box amber">
+        💡 <b>購入・入会の意思がない方への対応について</b><br>
+        個別相談対応者のみなさんのリソースはとても大切です。面談の中で購入・入会の意思がないと判断できた場合は、<b>無理に続けず「チャンネルを応援しています！頑張ってください😊」という形で早めに終了していただいて大丈夫です。</b>みなさんの時間と労力を大切にしてほしいと思っています。
+      </div>
+
+      <div class="card">
+        <div class="card-title navy">📖 勉強会の内容（概要）</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot navy"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time navy">20:00〜20:10（10分）</div>
+              <div class="tl-title">オープニング・前半コンテンツ</div>
+              <div class="tl-desc">事前アンケートへのお礼、本日の流れ説明。画面オン・チャット参加を促す。参加者は事前に悩みを書いており「自分の悩みが解決されるかも」という期待感が高い状態。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time">20:10〜20:25（15分）</div>
+              <div class="tl-title">ワーク（自己分析・点数づけ）</div>
+              <div class="tl-desc">YouTube成功の共通点を「20点〜100点」で自己採点するワーク。「自分はまだここが足りない」と気づき、改善への意欲が高まる。Googleスプレッドシートを使った参加型。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time">20:25〜20:30（5分）</div>
+              <div class="tl-title">ワーク振り返り</div>
+              <div class="tl-desc">講師の平均点数・最低点数を公開。「プロでもこの点数から始まった」という安心感と、「成長できる」という希望を持って次のパートへ。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time">20:30〜20:35（5分）</div>
+              <div class="tl-title">5つの「壁」紹介</div>
+              <div class="tl-desc">YouTube成功を阻む5つの壁を1項目45秒で解説。「この壁を一人で超えるのは大変」という認識が生まれ、サポートの必要性を感じやすくなる。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time">20:35〜20:40（5分）</div>
+              <div class="tl-title">BAKUHATSU（スクール）の説明</div>
+              <div class="tl-desc">スクールの特徴・講師陣・菅野学長の講義紹介。参加者の中でBAKUHATSUへの具体的な期待感が醸成される。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time">20:40〜20:45（5分）</div>
+              <div class="tl-title">受講生の実績紹介</div>
+              <div class="tl-desc">実際の成功事例を紹介。「自分にもできるかも」という具体的なイメージが持てる状態になる。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot coral"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time">20:45〜（15分〜）</div>
+              <div class="tl-title">🔥 個別相談への誘導</div>
+              <div class="tl-desc">QRコード・申込フォームで個別相談に申し込んでもらう。LINEへの登録が完了して初めて申込完了。申込確認後、全員に「2分ミニコンサルプレゼント」を実施。<br>
+              <span style="color:var(--coral);font-weight:600;">← 参加者の熱量が最高潮の瞬間！ここからが担当者の出番です。</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot navy"></div></div>
+            <div class="tl-right">
+              <div class="tl-time navy">勉強会終了後</div>
+              <div class="tl-title">日程のご案内（翌日・翌々日）</div>
+              <div class="tl-desc">申込者に個別相談の日程が送られます。<b>月曜・火曜の2日間限定</b>（どうしても都合が合わない場合のみ水・木に変更可）。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title green">🧠 参加者はこんな状態で相談にくる</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge green">心理</div>
+            <div class="step-content">ワークで「自分に足りないもの」を自覚し、<b>「サポートがあれば成長できる」</b>と感じている状態。押し売りは逆効果。「一緒に解決できそう」という安心感が大事。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">温度感</div>
+            <div class="step-content">勉強会直後〜翌日がもっとも熱量が高い。<b>この2日間が成約のゴールデンタイム</b>。日数が経つほど熱量・成約率が下がる傾向がある。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">知識量</div>
+            <div class="step-content">BAKUHATSUのことを1〜2時間かけて学んできた状態。プラン詳細は面談で初めて聞く方が多い。わかりやすい説明を心がける。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box coral">
+        🔑 <b>面談のポイント：</b>参加者は「YouTube で成功したい」という夢を持って来ます。その夢に共感し、BAKUHATSUがどう力になれるかを一緒に考えるスタンスで臨みましょう。
+      </div>
+    </div>
+
+    <!-- ===== 3. スケジュール ===== -->
+    <div id="sec-schedule" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#EBF7F1;">📅</div>
+        <div>
+          <h2>6月スケジュール</h2>
+          <div class="s-desc">Zoomリンク・ミーティングID・個別相談日程の確認</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title navy">📡 勉強会 Zoom情報（6月）</div>
+        <div class="info-box green" style="margin-bottom:14px;">
+          ✅ <b>勉強会に参加希望の方は参加していただいて問題ありません。</b><br>
+          ただし、参加人数・申込率・成約率等をカウントしているため、<b>参加される際は事前に運営までご連絡をお願いします。</b>
+        </div>
+
+        <div class="zoom-card">
+          <div class="zoom-date">6/14（土）</div>
+          <div class="zoom-details">
+            <b>20:00〜 勉強会</b><br>
+            <a href="https://us06web.zoom.us/j/82431432914?pwd=kAauiOd6aIYu9tpFmWkHWBXptXjJsB.1" target="_blank">Zoomリンク →</a><br>
+            ID: 824 3143 2914 ／ パスコード: 410922
+          </div>
+        </div>
+
+        <div class="zoom-card">
+          <div class="zoom-date">6/21（土）</div>
+          <div class="zoom-details">
+            <b>20:00〜 勉強会</b><br>
+            <a href="https://us06web.zoom.us/j/81560419476?pwd=i6m54agOccDtynvDb8LfzbEv0bRFp0.1" target="_blank">Zoomリンク →</a><br>
+            ID: 815 6041 9476 ／ パスコード: 380849
+          </div>
+        </div>
+
+        <div class="zoom-card">
+          <div class="zoom-date">6/28（土）</div>
+          <div class="zoom-details">
+            <b>20:00〜 勉強会</b><br>
+            <a href="https://us06web.zoom.us/j/88437368527?pwd=GJyzxgSMzrScpYC2qbiGV6uUKKlJDL.1" target="_blank">Zoomリンク →</a><br>
+            ID: 884 3736 8527 ／ パスコード: 957668
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title coral">📅 週のスケジュールイメージ（毎週繰り返し）</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot navy"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time navy">土 or 日</div>
+              <div class="tl-title">勉強会開催</div>
+              <div class="tl-desc">参加者の熱量が最も高い日。個別相談への申し込みが集まる。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time">翌日（月曜）</div>
+              <div class="tl-title">🔥 個別相談 1日目</div>
+              <div class="tl-desc">10:00〜22:00スタート可能な範囲で対応。入れる時間を選んでください。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-right">
+              <div class="tl-time">翌々日（火曜）</div>
+              <div class="tl-title">🔥 個別相談 2日目</div>
+              <div class="tl-desc">この2日間が成約率のゴールデンタイム。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot navy"></div></div>
+            <div class="tl-right">
+              <div class="tl-time navy">残り4日間</div>
+              <div class="tl-title">個別相談なし / 自由時間</div>
+              <div class="tl-desc">プライベートや他の業務に充てられます。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title green">🔗 関連リンク</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge green">申込確認</div>
+            <div class="step-content">
+              <b>個別相談 申し込み状況スプレッドシート</b><br>
+              <a class="link-btn green" href="https://docs.google.com/spreadsheets/d/13tmOPY1qnENtuOkvWPyeagincXbIIukfFPs--TrO0bQ/edit?usp=sharing" target="_blank">📊 スプレッドシートを開く</a>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">スライド</div>
+            <div class="step-content">
+              <b>6月 勉強会スライド（参考用）</b><br>
+              <a class="link-btn" href="https://docs.google.com/presentation/d/19GygtPjdeVT11brWzDUruIpZ4SBemkiiSf5E8OFd7Bk/edit?usp=sharing" target="_blank">📑 スライドを開く</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 4. 当日フロー ===== -->
+    <div id="sec-flow" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#FFF0EC;">⚡</div>
+        <div>
+          <h2>当日の対応フロー</h2>
+          <div class="s-desc">個別相談当日に何をするか、順番に確認する</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🗂 対応前の準備チェックリスト</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">確認①</div>
+            <div class="step-content">スプレッドシートで担当する参加者の<b>名前・申込内容・事前コメント</b>を確認する</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">確認②</div>
+            <div class="step-content">PC版LINEに<b>ログイン済み</b>かを確認する<br>
+              <a class="link-btn green" href="https://docs.google.com/presentation/d/1cYycV1_5Siime0MdhAMCeYlDfbH1C1v6/edit?usp=sharing&ouid=110525992615887969504&rtpof=true&sd=true" target="_blank">📘 公式LINE操作マニュアルを開く</a></div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">確認③</div>
+            <div class="step-content">A・Bプランそれぞれの<b>決済リンクを手元に用意</b>しておく（コピペできる状態に）</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">確認④</div>
+            <div class="step-content">Googleカレンダーで<b>予約枠が正しく入っているか</b>確認する（前後バッファ含めて3時間空きがあるか）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title coral">▶ 面談中の対応フロー</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge coral">STEP 1</div>
+            <div class="step-content"><b>自己紹介・アイスブレイク</b><br>
+            「担当の〇〇です。今日はお時間いただきありがとうございます！」と名前を出して始める。勉強会の感想を軽く聞く。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">STEP 2</div>
+            <div class="step-content"><b>現状ヒアリング</b><br>
+            YouTubeの現状・課題・目標をしっかり聞く。<b>相手が話す時間を多めに取ること</b>。「どんなチャンネルを目指していますか？」「今の一番の悩みは何ですか？」</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">STEP 3</div>
+            <div class="step-content"><b>BAKUHATSUの説明・提案</b><br>
+            ヒアリング内容を踏まえて、どのプランが合っているかを提案。プランの押し付けではなく「この悩みにはこのサポートが合いそうですね」という形で伝える。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">STEP 4a</div>
+            <div class="step-content"><b>即決の場合 → Google Meetのチャット欄で決済リンクを送付</b><br>
+            「入ります！」と意思表示があったら、<b>ミーティングを切断せずにそのままGoogle Meetのチャット欄に決済リンクを貼り付けて送る。</b>「決済のお手続き方法はわかりますか？」と声をかけながら、<b>決済完了まで一緒に確認する。</b></div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">STEP 4b</div>
+            <div class="step-content"><b>検討中の場合 → 期日を確認してフォロー</b><br>
+            「いつ頃ご返事いただけそうですか？」と確認し、期日を把握する。面談終了後にフォローメッセージを送付。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge purple">STEP 4c</div>
+            <div class="step-content"><b>Cプラン（運用代行・企業法人向けの本格コンサル）希望の場合 → 担当者変更で対応</b><br>
+            A・Bプランは個別相談のみで完結させてください。<b>企業・法人向けで本気でCプランも検討している方、運用代行等を考えている方のみ引き継ぎ対象です。</b>（※運用代行もCプランに近い価格帯になるため、支払いができそうな方のみ）<br>
+            「詳しい担当者が個別でご対応いたします」とご案内し、担当者変更の手順（07）に沿って引き継いでください。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title green">📊 クイックリファレンス（状況別）</div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width:30%;">状況</th>
+              <th style="width:45%;">対応</th>
+              <th style="width:25%;">優先度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>「入ります！」面談中に即決</td>
+              <td><b>Google Meetのチャット欄に決済リンクを送付・決済完了まで確認</b></td>
+              <td><span style="color:var(--coral);font-weight:700;">🔥 即対応</span></td>
+            </tr>
+            <tr>
+              <td>前向きだが即決でない</td>
+              <td>面談<b>終了直後</b>にフォローメッセージ＋リンク送付</td>
+              <td><span style="color:var(--coral);font-weight:700;">⚡ 終了直後</span></td>
+            </tr>
+            <tr>
+              <td>「考えます」「相談します」「家族と相談します」</td>
+              <td>期日確認＋フォローメッセージ送付</td>
+              <td><span style="color:var(--coral);font-weight:700;">📅 当日中</span></td>
+            </tr>
+            <tr>
+              <td>企業・法人・運用代行・本格Cプラン希望</td>
+              <td>「詳しい担当者が個別対応します」と案内→担当者変更手順で引き継ぎ</td>
+              <td><span style="color:var(--purple);font-weight:700;">🌟 引き継ぎ</span></td>
+            </tr>
+            <tr>
+              <td>ドタキャン（15分待機）</td>
+              <td>15分待機後、ドタキャン扱いで報告</td>
+              <td><span style="color:var(--gray);font-weight:600;">📝 記録のみ</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 5. アフターフォロー ===== -->
+    <div id="sec-aftercare" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#EBF7F1;">💬</div>
+        <div>
+          <h2>アフターフォロー</h2>
+          <div class="s-desc">成約率を最大化する「面談中チャット → LINEフォロー」の流れ</div>
+        </div>
+      </div>
+
+      <!-- 優先順位の全体像 -->
+      <div class="highlight-box">
+        <h3>🏆 成約率を上げる「フォローの優先順位」</h3>
+        <p>
+          <b>① Google Meet中のチャットで決済リンクを送る</b>が、もっとも成約率が高い。<br>
+          難しい場合は <b>② 面談後LINEでフォロー ＋ 資料・決済リンク送付</b> へ切り替える。<br>
+          どちらの場合も、<b>面談中に決めた期限をテキストで書いて確認する</b>ことが成約につながる。
+        </p>
+      </div>
+
+      <!-- STEP全体フロー -->
+      <div class="card">
+        <div class="card-title coral">⚡ フォローの全体フロー（優先順に）</div>
+
+        <!-- STEP 1 -->
+        <div style="border:2px solid var(--coral);border-radius:10px;overflow:hidden;margin-bottom:14px;">
+          <div style="background:var(--coral);padding:10px 16px;display:flex;align-items:center;gap:10px;">
+            <div style="background:#fff;color:var(--coral);font-size:11px;font-weight:900;padding:2px 10px;border-radius:10px;">STEP 1 ★最優先</div>
+            <div style="color:#fff;font-size:14px;font-weight:700;">Google Meet中のチャットで決済リンクを送る</div>
+          </div>
+          <div style="padding:14px 16px;background:#fff;">
+            <div class="info-box coral" style="margin-bottom:12px;">
+              🔥 <b>面談中に「入ります！」「やります！」の意思表示があったらその瞬間が最大のチャンス。</b><br>
+              Google Meetのチャット欄に決済リンクをそのまま貼り付けて送ること。熱が冷めないうちに手を動かしてもらう。
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-badge coral">やること</div>
+                <div class="step-content">
+                  Google MeetのチャットにURLを貼り付け → 「こちらからお手続きいただけます！」と一声かけて送付<br>
+                  <span style="font-size:12px;color:var(--coral);font-weight:600;">※ 面談を続けながらでも送れるので、意思表示があった瞬間に送る</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-badge coral">チャット例</div>
+                <div class="step-content">
+                  <div style="background:#f5f5f5;border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--navy);line-height:1.8;white-space:pre-wrap;">▼ Aプラン（¥298,000）決済リンク
+[決済リンクURL]
+
+ご不明な点はこのまま画面上でも聞いてください😊</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div style="border:2px solid var(--navy-mid);border-radius:10px;overflow:hidden;margin-bottom:14px;">
+          <div style="background:var(--navy-mid);padding:10px 16px;display:flex;align-items:center;gap:10px;">
+            <div style="background:#fff;color:var(--navy-mid);font-size:11px;font-weight:900;padding:2px 10px;border-radius:10px;">STEP 2</div>
+            <div style="color:#fff;font-size:14px;font-weight:700;">面談中に「返事の期限」を決める</div>
+          </div>
+          <div style="padding:14px 16px;background:#fff;">
+            <div class="info-box navy" style="margin-bottom:12px;">
+              即決でない場合は、<b>面談の中で「いつまでにご返事いただけますか？」と期限を確認</b>する。<br>
+              ここで期限を口約束するだけでなく、あとのLINEメッセージにも書いて「文字で残す」ことが重要。
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-badge navy">聞き方</div>
+                <div class="step-content">「ご検討いただけるとのこと、ありがとうございます。<b>いつ頃までにご判断いただけそうですか？</b>」と自然に確認する</div>
+              </div>
+              <div class="step-item">
+                <div class="step-badge navy">ポイント</div>
+                <div class="step-content">相手が「○日までに」と答えたら、あとのLINEメッセージにその日付を必ず書いて送る。<b>文字で残すことで約束が形になる。</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div style="border:2px solid var(--green);border-radius:10px;overflow:hidden;">
+          <div style="background:var(--green);padding:10px 16px;display:flex;align-items:center;gap:10px;">
+            <div style="background:#fff;color:var(--green);font-size:11px;font-weight:900;padding:2px 10px;border-radius:10px;">STEP 3</div>
+            <div style="color:#fff;font-size:14px;font-weight:700;">面談後にLINEでフォローメッセージを送る</div>
+          </div>
+          <div style="padding:14px 16px;background:#fff;">
+            <div class="info-box green" style="margin-bottom:12px;">
+              面談中チャットが難しかった場合や、検討中の方への継続フォローとして<b>LINEでメッセージ＋資料・決済リンクを送付</b>する。<br>
+              <b>担当者の名前</b>を出し、<b>面談中に話した内容</b>と<b>期限</b>を必ず入れること。
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-badge green">送る内容</div>
+                <div class="step-content">
+                  <b>① フォローメッセージ</b>（名前・面談の感想・次のアクション）<br>
+                  <b>② 必要な資料</b>（その方に合わせたものだけ。全部送らない）<br>
+                  <b>③ 決済リンク</b>（相手に合ったプランのもの）<br>
+                  <b>④ 面談中に決めた期限の確認</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- メッセージ文例 -->
+      <div class="card">
+        <div class="card-title amber">💬 LINEメッセージ文例集（コピペ＆カスタム）</div>
+
+        <div class="msg-card">
+          <div class="msg-header" style="background:var(--green);">✅ 終了直後 ― 前向きだった方への送付</div>
+          <div class="msg-body">本日はお時間をいただきありがとうございました！
+
+今日お話しした【面談で印象的だった話・夢・悩み】、ぜひ一緒に実現していきたいと思っています。
+
+こちらが決済リンクです。
+▼ Aプラン（¥298,000）
+[決済リンクURL]
+
+また、【必要だと思った資料名】もお送りしますね。ご参考にどうぞ！
+[資料 or ファイル添付]
+
+ご不明な点があればいつでもご連絡ください！</div>
+        </div>
+
+        <div class="msg-card">
+          <div class="msg-header" style="background:var(--amber);">🕐 検討中の方へ ― 期限確認つきフォロー</div>
+          <div class="msg-body">本日はお時間をいただきありがとうございました！
+
+【相談者さんの名前】さんの【面談で印象的だった話】、本当に可能性を感じています。
+
+【○月○日頃までにご判断いただける】とのことでしたので、スタッフに伝えておきますね。
+BAKUHATSUで一緒に成果を出せること、講師陣・スタッフ一同楽しみにしています😊
+
+何かご不安な点や確認したいことがあれば、遠慮なくご連絡ください！</div>
+        </div>
+
+        <div class="msg-card">
+          <div class="msg-header" style="background:var(--navy-mid);">👨‍👩‍👧 「ご家族と相談します」と言われた場合</div>
+          <div class="msg-body">本日はお時間をいただきありがとうございました！
+
+ご家族とご相談とのこと、大切な決断ですのでぜひゆっくり話し合ってみてください。
+
+もしご家族にBAKUHATSUについて説明する際に何か必要な情報があれば、お気軽にご連絡ください。資料などもご用意できます。
+
+【○月○日頃にご連絡いただける】とのことでしたので、スタッフに伝えておきますね。
+BAKUHATSUで一緒に成果を出せること、講師陣・スタッフ一同楽しみにしています😊</div>
+        </div>
+
+        <div class="msg-card">
+          <div class="msg-header" style="background:var(--purple);">🌟 Cプラン・運用代行引き継ぎ時（オフィシャルトーン）</div>
+          <div class="msg-body">本日はお時間をいただきありがとうございました。
+
+ご希望の内容につきまして、より詳しいご提案ができる担当者よりご連絡させていただきます。
+引き続きどうぞよろしくお願いいたします。</div>
+        </div>
+
+        <div class="note-box">
+          💡 <b>文面カスタムのポイント</b><br>
+          ・<b>面談中に話した内容</b>を必ず1つ入れる（「さっきおっしゃっていた〇〇が印象的でした」など）<br>
+          ・<b>資料は必要なものだけ</b>を選んで送る（全部送ると読まれない）<br>
+          ・<b>期限は必ず文字で書く</b>（「○日までにご返事とのこと」と書くことで約束が形になる）<br>
+          ・<b>担当者の名前を出す</b>ことで「この人が担当してくれている」という安心感が生まれる
+        </div>
+      </div>
+
+      <!-- パターン別まとめ -->
+      <div class="card">
+        <div class="card-title navy">📊 状況別 フォロー早見表</div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width:25%;">タイミング</th>
+              <th style="width:40%;">やること</th>
+              <th style="width:35%;">ポイント</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="color:var(--coral);font-weight:700;">🔥 面談中に即決</span></td>
+              <td><b>Google Meet チャットに決済リンク送付</b></td>
+              <td>意思表示があった瞬間に送る。熱が冷めないうちに。</td>
+            </tr>
+            <tr>
+              <td><span style="color:var(--coral);font-weight:700;">⚡ 面談終了直後</span></td>
+              <td>LINEでフォローメッセージ＋資料＋決済リンク送付</td>
+              <td>余韻があるうちに。面談の話を盛り込む。</td>
+            </tr>
+            <tr>
+              <td><span style="color:var(--amber);font-weight:700;">📅 検討中フォロー</span></td>
+              <td>LINEで期限確認メッセージ送付</td>
+              <td>面談中に決めた期限を<b>文字で書いて確認</b>する。</td>
+            </tr>
+            <tr>
+              <td><span style="color:var(--amber);font-weight:700;">📋 資料が必要な方</span></td>
+              <td>その方に合った資料だけをLINEで添付送付</td>
+              <td>全部送らない。必要なものだけに絞る。</td>
+            </tr>
+            <tr>
+              <td><span style="color:var(--purple);font-weight:700;">🌟 Cプラン希望</span></td>
+              <td>立山個別相談へのご案内メッセージ</td>
+              <td>成約でボーナス報酬あり。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 6. LINE操作 ===== -->
+    <div id="sec-line" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#EBF7F1;">📱</div>
+        <div>
+          <h2>LINE操作マニュアル</h2>
+          <div class="s-desc">PC版LINEへのログイン・参加者の検索・メッセージ送付の手順</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="padding:0 0 14px;">
+          <a class="link-btn green" href="https://docs.google.com/presentation/d/1cYycV1_5Siime0MdhAMCeYlDfbH1C1v6/edit?usp=sharing&ouid=110525992615887969504&rtpof=true&sd=true" target="_blank">📘 公式LINE操作マニュアルを開く</a>
+        </div>
+        <div class="card-title navy">📋 状況別 クイックリファレンス</div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width:35%;">状況</th>
+              <th style="width:40%;">取るべき対応</th>
+              <th style="width:25%;">参照</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>「URLはどこ？」と質問</td>
+              <td>参加者を検索 → 参加URLをテキスト送信</td>
+              <td>STEP 2・3</td>
+            </tr>
+            <tr>
+              <td>時間になっても参加なし</td>
+              <td>「相談会始まっています」＋URLをLINE送信</td>
+              <td>STEP 2・3</td>
+            </tr>
+            <tr>
+              <td>相談後：決済リンクを送りたい</td>
+              <td>チャット画面を開き、決済リンクをテキストで送信</td>
+              <td>STEP 3</td>
+            </tr>
+            <tr>
+              <td>相談後：資料を送りたい</td>
+              <td>クリップアイコン → ファイル → 資料を選択して送信</td>
+              <td>STEP 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 7. 報酬体系 ===== -->
+    <div id="sec-reward" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#EBF7F1;">💰</div>
+        <div>
+          <h2>報酬体系</h2>
+          <div class="s-desc">成約・不成約・ドタキャン時の報酬を確認する</div>
+        </div>
+      </div>
+
+      <div class="reward-grid" style="margin-bottom:16px;">
+        <div class="reward-card green">
+          <div class="rc-type">🟢 A・Bプラン成約（共通）</div>
+          <div class="rc-name">成約報酬<br><small style="font-size:10px;font-weight:500;color:var(--gray);">対応費込み</small></div>
+          <div class="rc-amount">¥19,800</div>
+          <div class="rc-note">税抜 ¥18,000 ／ 税込 ¥19,800<br>A・Bプランどちらも同額</div>
+        </div>
+        <div class="reward-card purple">
+          <div class="rc-type">⭐ Cプランおつなぎ成約ボーナス</div>
+          <div class="rc-name">AB成約報酬 ＋ ボーナス</div>
+          <div class="rc-amount">+¥11,000</div>
+          <div class="rc-note">税抜 ¥10,000 ／ 税込 ¥11,000<br>AB報酬に追加でお支払い</div>
+        </div>
+        <div class="reward-card gray">
+          <div class="rc-type">変更なし ／ 不成約時</div>
+          <div class="rc-name">個別相談 対応料</div>
+          <div class="rc-amount">¥3,300</div>
+          <div class="rc-note">税抜 ¥3,000 ／ 税込 ¥3,300<br>対応した分はしっかり支払い</div>
+        </div>
+        <div class="reward-card gray">
+          <div class="rc-type">変更なし ／ ドタキャン時</div>
+          <div class="rc-name">参加者ドタキャン（15分待機）</div>
+          <div class="rc-amount">¥1,100</div>
+          <div class="rc-note">税抜 ¥1,000 ／ 税込 ¥1,100<br>待機した時間もきちんと補償</div>
+        </div>
+      </div>
+
+      <div class="info-box navy">
+        📄 <b>インボイス（適格請求書）について：</b>インボイス発行事業者登録をされていない方は、<b>税抜金額でのご請求</b>となります（成約報酬は¥18,000、Cプランボーナスは¥10,000）。ご不明な点はお気軽にご確認ください。
+      </div>
+    </div>
+
+    <!-- ===== 8. プラン一覧 ===== -->
+    <div id="sec-plan" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#F5F0FF;">📋</div>
+        <div>
+          <h2>ご案内プラン一覧</h2>
+          <div class="s-desc">第3期生として6月も引き続き募集中。プラン内容に変更なし。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title navy">🗂 プラン比較表</div>
+        <div style="overflow-x:auto;">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">項目</th>
+                <th>Plan A<br><small style="font-weight:400;opacity:.8;">スタンダード</small></th>
+                <th>Plan B<br><small style="font-weight:400;opacity:.8;">プロ</small></th>
+                <th class="purple-th">Plan C<br><small style="font-weight:400;opacity:.8;">プレミアム</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-col">価格（税込）</td>
+                <td style="font-weight:700;color:var(--navy);">¥298,000</td>
+                <td style="font-weight:700;color:var(--navy);">¥698,000</td>
+                <td class="purple-col">¥1,980,000</td>
+              </tr>
+              <tr>
+                <td class="label-col">月額換算</td>
+                <td>¥49,667</td>
+                <td>¥116,333</td>
+                <td class="purple-col">¥330,000</td>
+              </tr>
+              <tr>
+                <td class="label-col">専属講師</td>
+                <td style="color:var(--gray-light);">なし</td>
+                <td>認定講師 1名</td>
+                <td class="purple-col">プレミアム講師＋菅野学長</td>
+              </tr>
+              <tr>
+                <td class="label-col">個別コンサル</td>
+                <td style="color:var(--gray-light);">×</td>
+                <td>月2回（30分）</td>
+                <td class="purple-col">月2回（45分）</td>
+              </tr>
+              <tr>
+                <td class="label-col">学長個別コンサル</td>
+                <td style="color:var(--gray-light);">×</td>
+                <td style="color:var(--gray-light);">×</td>
+                <td class="purple-col" style="font-size:11.5px;">45分/回・2か月に1回×3回<br>リアルMeet会場のみ</td>
+              </tr>
+              <tr>
+                <td class="label-col">アドバイス会</td>
+                <td>月2回</td>
+                <td>月2回</td>
+                <td class="purple-col" style="font-weight:700;">月4回</td>
+              </tr>
+              <tr>
+                <td class="label-col">申込方法</td>
+                <td style="font-size:12px;">個別相談会内で決済可<br>自動更新</td>
+                <td style="font-size:12px;">個別相談会内で決済可<br>自動更新</td>
+                <td class="purple-col" style="font-size:12px;">審査制・個別面談必須<br>→ 担当者面談へ</td>
+              </tr>
+              <tr>
+                <td class="label-col">成約委託料（税込）</td>
+                <td style="font-weight:700;color:var(--green);">¥19,800</td>
+                <td style="font-weight:700;color:var(--green);">¥19,800</td>
+                <td class="purple-col">¥19,800＋¥11,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title green">🔁 7か月目以降 ― 月額継続プラン（自動更新）</div>
+        <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+          <div style="text-align:center;background:var(--green-light);border-radius:8px;padding:12px;border:1px solid #6EA88C;">
+            <div style="font-size:11px;color:var(--green);font-weight:700;">Sub A スタンダード継続</div>
+            <div style="font-size:22px;font-weight:900;color:var(--green);margin-top:4px;">¥19,800/月</div>
+          </div>
+          <div style="text-align:center;background:#F7F3FF;border-radius:8px;padding:12px;border:1px solid #9B7CC8;">
+            <div style="font-size:11px;color:var(--purple);font-weight:700;">Sub B プロ継続</div>
+            <div style="font-size:22px;font-weight:900;color:var(--purple);margin-top:4px;">¥89,800/月</div>
+          </div>
+        </div>
+        <div style="text-align:center;background:var(--purple-light);border-radius:8px;padding:12px;border:1px solid #9B7CC8;margin-bottom:12px;">
+          <div style="font-size:11px;color:var(--purple);font-weight:700;">Sub C プレミアム継続</div>
+          <div style="font-size:22px;font-weight:900;color:var(--purple);margin-top:4px;">¥298,000/月</div>
+        </div>
+        <div class="info-box navy">
+          解約のお申し出がない場合は自動更新です。解約ご希望の場合は<b>期間満了日の30日前までに運営にご連絡</b>いただければいつでも解約できます、と参加者に安心していただく形でご案内ください。
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 9. カレンダー設定 ===== -->
+    <div id="sec-calendar" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#EEF3FA;">🗓</div>
+        <div>
+          <h2>Googleカレンダー設定</h2>
+          <div class="s-desc">予約枠の設定方法・ブロックの仕方・バッファの考え方</div>
+        </div>
+      </div>
+
+      <div class="info-box navy">
+        個別相談の予約は<b>Googleカレンダーで自動管理</b>されます。受付時間（10:00〜23:00）内で、<b>対応できない時間をブロック</b>しておくと、空いている時間に自動で予約が入ります。
+      </div>
+
+      <div class="card">
+        <div class="card-title navy">⚙️ 初期設定の手順</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">STEP 1</div>
+            <div class="step-content">
+              <b>個別相談専用のGoogleアカウントを用意する</b><br>
+              本アカウント・YouTubeアカウントは使わず、専用アカウントを作成または用意してください。アカウント情報を運営に共有いただく必要があります。
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">STEP 2</div>
+            <div class="step-content">
+              <b>Googleカレンダーを運営に共有する</b><br>
+              共有先: <code style="background:#f0f0f0;padding:2px 8px;border-radius:4px;font-size:12px;">bakuhatsu.contact@gmail.com</code><br>
+              権限は「<b>予定の変更権限</b>」で設定（「変更および共有の管理権限」ではなく1段下）。
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">STEP 3</div>
+            <div class="step-content">
+              <b>対応できない時間をブロックする</b><br>
+              カレンダー上でブロックしたい時間帯をクリックして予定を作成するだけ。タイトルは「NG」「×」「外出」など何でもOK。<br>
+              <div class="note">⚠️「終日」設定は使わず、時間帯でのブロックをお願いします</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title coral">⏱ 1枠あたりの時間の考え方</div>
+        <div class="buffer-grid">
+          <div class="buffer-cell" style="background:#EEF3FA;border-color:#9DB8D9;">
+            <div class="bc-label" style="color:var(--navy-mid);">❶ 前バッファ</div>
+            <div class="bc-num" style="color:var(--navy-mid);">30分</div>
+            <div class="bc-sub">準備・移動</div>
+          </div>
+          <div class="buffer-cell" style="background:var(--coral-light);border-color:#F2C4B5;">
+            <div class="bc-label" style="color:var(--coral);">❷ 面談対応</div>
+            <div class="bc-num" style="color:var(--coral);">90分</div>
+            <div class="bc-sub">本番の面談時間</div>
+          </div>
+          <div class="buffer-cell" style="background:var(--green-light);border-color:#6EA88C;">
+            <div class="bc-label" style="color:var(--green);">❸ 後バッファ</div>
+            <div class="bc-num" style="color:var(--green);">60分</div>
+            <div class="bc-sub">延長・休憩等</div>
+          </div>
+        </div>
+        <div style="background:var(--navy);color:#fff;border-radius:8px;padding:10px 14px;text-align:center;font-size:14px;font-weight:700;margin-bottom:16px;">
+          ＝ 合計 3時間 を1セットで空けてください
+        </div>
+
+        <div class="card-title amber" style="margin-top:4px;">📅 具体的なブロックの例</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:#FAFBFD;border-radius:8px;padding:12px 14px;border-left:4px solid var(--coral);">
+            <div style="font-size:12px;font-weight:700;color:var(--coral);margin-bottom:4px;">例1）22:00から面談を開始したい場合</div>
+            <div style="font-size:14px;font-weight:700;color:var(--navy);">👉「21:30〜0:30」を空きにする</div>
+            <div style="font-size:11.5px;color:var(--gray);margin-top:4px;">開始希望の30分前から確保が必要です。</div>
+          </div>
+          <div style="background:#FAFBFD;border-radius:8px;padding:12px 14px;border-left:4px solid var(--navy-mid);">
+            <div style="font-size:12px;font-weight:700;color:var(--navy-mid);margin-bottom:4px;">例2）朝10:00から開始したい場合</div>
+            <div style="font-size:14px;font-weight:700;color:var(--navy);">👉「09:30〜12:30」を空きにする</div>
+          </div>
+          <div style="background:#FAFBFD;border-radius:8px;padding:12px 14px;border-left:4px solid var(--amber);">
+            <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:4px;">例3）「23:00には絶対に終えたい」場合</div>
+            <div style="font-size:14px;font-weight:700;color:var(--navy);">👉「20:00〜23:00」を空きにする</div>
+            <div style="font-size:11.5px;color:var(--gray);margin-top:4px;">21:00開始の予約が入り、後ろの30分バッファ込みで23:00終了。</div>
+          </div>
+          <div style="background:#FAFBFD;border-radius:8px;padding:12px 14px;border-left:4px solid var(--green);">
+            <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px;">例4）「15:30から別の用事がある」場合</div>
+            <div style="font-size:14px;font-weight:700;color:var(--navy);">👉「12:30〜15:30」を空きにする</div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          💡 <b>覚え方：</b>「開始希望時刻の<b>30分前</b>」から「<b>3時間をワンセット</b>」で空けておく！
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title green">📹 カレンダー設定 動画マニュアル</div>
+        <div class="info-box green">
+          カレンダー設定の画面収録マニュアルはこちら（Googleドライブ）：<br>
+          <a class="link-btn green" href="https://drive.google.com/file/d/1gotUoH02uPo1VEKkgABdlUeW1-tnte1P/view?usp=sharing" target="_blank">▶ 動画マニュアルを開く</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+    <!-- ===== 緊急対応：担当者変更 ===== -->
+    <div id="sec-change" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#FFF8EC;">🔄</div>
+        <div>
+          <h2>担当者変更の手順</h2>
+          <div class="s-desc">どうしても対応できなくなった時の急遽変更フロー</div>
+        </div>
+      </div>
+
+      <div class="info-box coral">
+        ⚠️ <b>担当者変更が必要になった場合は、必ずこの手順通りに対応してください。</b><br>
+        自己判断でキャンセル・無断欠席は絶対にNGです。参加者への影響が大きいため、早めに動くことが最重要です。
+      </div>
+
+      <!-- 全体フロー -->
+      <div class="card">
+        <div class="card-title coral">📋 変更の全体フロー</div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge coral">元の担当者 ①</div>
+            <div class="step-content">
+              <b>Chatworkで変更の打診をする</b><br>
+              個別相談チームのグループチャットで「○日○時の枠を代わってもらえる方はいますか？」と打診する。
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">元の担当者 ②</div>
+            <div class="step-content">
+              <b>新担当者が決まったら運営に連絡する</b><br>
+              「○○さんが代わってくれることになりました」とChatworkで報告する。
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">運営</div>
+            <div class="step-content">
+              <b>Googleカレンダーで主催者を変更する</b><br>
+              運営側でカレンダーの予定の主催者を新担当者に変更する。
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">新担当者</div>
+            <div class="step-content">
+              <b>メールで承認する</b><br>
+              「予定の主催者の変更」というメールが届くので、<b>メール内のリンクをクリック</b>して承認する。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 新担当者向け詳細 -->
+      <div class="card">
+        <div class="card-title green">📧 新担当者がやること（メール承認の手順）</div>
+
+        <div class="info-box green" style="margin-bottom:16px;">
+          運営がカレンダーを変更すると、新担当者のメールに<b>「予定の主催者の変更：MTG予定」</b>というメールが届きます。
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge green">STEP 1</div>
+            <div class="step-content">
+              メールを開き、<b>本文内のリンクをクリック</b>する
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">STEP 2</div>
+            <div class="step-content">
+              リンクをクリックすると<b>自動で処理が完了</b>する<br>
+              元の担当者のカレンダーから予定が消え、<b>新担当者のカレンダーに予定が追加される</b>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">STEP 3</div>
+            <div class="step-content">
+              カレンダーに予定が入ったことを確認し、<b>運営に完了報告</b>する
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 注意事項 -->
+      <div class="card">
+        <div class="card-title" style="border-left-color:#c0392b;">⚠️ 注意事項</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">注意①</div>
+            <div class="step-content">
+              <b>担当者変更をした後にキャンセルが入った場合、カレンダーから自動削除が行われません。</b><br>
+              その場合は<b>ご自身でカレンダーから削除</b>してください。
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">注意③</div>
+            <div class="step-content">
+              新担当者が決まる前に元の担当者が勝手にキャンセルしないこと。<b>必ず代わりの担当者を確保してから運営に報告する。</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- まとめ早見表 -->
+      <div class="card">
+        <div class="card-title navy">📊 担当者変更 早見表</div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width:25%;">担当</th>
+              <th style="width:50%;">やること</th>
+              <th style="width:25%;">手段</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>元の担当者</b></td>
+              <td>代わりの担当者を募集・打診する</td>
+              <td>Chatwork</td>
+            </tr>
+            <tr>
+              <td><b>元の担当者</b></td>
+              <td>新担当者が決まったら運営に報告する</td>
+              <td>Chatwork</td>
+            </tr>
+            <tr>
+              <td><b>運営</b></td>
+              <td>カレンダーの主催者を新担当者に変更する</td>
+              <td>Googleカレンダー</td>
+            </tr>
+            <tr>
+              <td><b>新担当者</b></td>
+              <td>届いたメールのリンクをクリック</td>
+              <td>メール</td>
+            </tr>
+            <tr>
+              <td><b>新担当者</b></td>
+              <td>カレンダーに予定が入ったことを確認・運営に報告</td>
+              <td>Chatwork</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ===== 14. 各種リンク集 ===== -->
+    <div id="sec-links" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#EEF3FA;">🔗</div>
+        <div>
+          <h2>各種リンク集</h2>
+          <div class="s-desc">業務で使うリンクをまとめています。クリックで開けます。</div>
+        </div>
+      </div>
+
+      <div class="info-box" style="background:#FFF3CD;border-left:4px solid #B8720A;color:#5a3a00;margin-bottom:20px;">
+        ⚠️ <b>このページは社外・相談者への画面共有・リンク共有NG です。スタッフ専用でご利用ください。</b>
+      </div>
+
+      <!-- 申込・確認系 -->
+      <div class="card">
+        <div class="card-title coral">📋 申込・確認系</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">申込確認</div>
+            <div class="step-content">
+              <b>個別相談 申し込み状況スプレッドシート</b><br>
+              <a class="link-btn green" href="https://docs.google.com/spreadsheets/d/13tmOPY1qnENtuOkvWPyeagincXbIIukfFPs--TrO0bQ/edit?usp=sharing" target="_blank">📊 個別相談申込状況を開く</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 面談・スライド系 -->
+      <div class="card">
+        <div class="card-title green">📑 面談・スライド系</div>
+        <div class="info-box amber" style="margin-bottom:12px;">
+          ⚠️ 下記スライドを使う際は<b>コピーして自己紹介スライドをご自身のものだけに差し替えてください。</b>
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge green">画面共有用</div>
+            <div class="step-content">
+              <b>個別相談 画面共有スライド</b>（⚠️ リンク共有NG・画面共有のみ）<br>
+              <a class="link-btn green" href="https://docs.google.com/presentation/d/1hQaECx_N_Q6EEqmd8OdxtJZc0umswE7LUZpRW8A0B_w/edit?slide=id.g3e1cada06e4_0_28#slide=id.g3e1cada06e4_0_28" target="_blank">📑 スライドを開く</a>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">勉強会</div>
+            <div class="step-content">
+              <b>6月 勉強会スライド</b>（参考用・BAKUHATSU紹介p146〜 / 個別相談p176〜）<br>
+              <a class="link-btn" href="https://docs.google.com/presentation/d/19GygtPjdeVT11brWzDUruIpZ4SBemkiiSf5E8OFd7Bk/edit?usp=sharing" target="_blank">📑 勉強会スライドを開く</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 資料共有ルール -->
+      <div class="card">
+        <div class="card-title amber">📌 資料共有ルール早見表</div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width:35%;">資料名</th>
+              <th style="width:20%;text-align:center;">画面共有</th>
+              <th style="width:20%;text-align:center;">リンク共有</th>
+              <th style="width:25%;">備考</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>個別相談用スライド</b></td>
+              <td style="text-align:center;color:var(--green);font-weight:700;">✅ OK</td>
+              <td style="text-align:center;color:#c0392b;font-weight:700;">❌ NG</td>
+              <td>コピーして加工OK</td>
+            </tr>
+            <tr>
+              <td><b>3期生プラン価格</b></td>
+              <td style="text-align:center;color:var(--green);font-weight:700;">✅ OK</td>
+              <td style="text-align:center;color:var(--amber);font-weight:700;">⚠️ 後で画像送付</td>
+              <td>「後ほど運営からLINEで送付しますね」と案内</td>
+            </tr>
+            <tr>
+              <td><b>講師一覧・自己紹介</b></td>
+              <td style="text-align:center;color:var(--green);font-weight:700;">✅ OK</td>
+              <td style="text-align:center;color:#c0392b;font-weight:700;">❌ NG</td>
+              <td>ジャンル・講師の話題時に表示</td>
+            </tr>
+            <tr>
+              <td><b>会員サイト</b></td>
+              <td style="text-align:center;color:var(--green);font-weight:700;">✅ OK（事前ログイン必須）</td>
+              <td style="text-align:center;color:#c0392b;font-weight:700;">❌ NG</td>
+              <td>サムネイル・カレンダー話題時</td>
+            </tr>
+            <tr>
+              <td><b>勉強会本番スライド</b></td>
+              <td style="text-align:center;color:var(--green);font-weight:700;">✅ OK</td>
+              <td style="text-align:center;color:#c0392b;font-weight:700;">❌ NG</td>
+              <td>BAKUHATSU紹介p146〜 / 個別相談p176〜</td>
+            </tr>
+            <tr>
+              <td><b>シミュレーター</b></td>
+              <td style="text-align:center;color:var(--green);font-weight:700;">✅ OK（事前DL必須）</td>
+              <td style="text-align:center;color:#c0392b;font-weight:700;">❌ NG</td>
+              <td>具体的な数値を求めている方へ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6月Zoom -->
+      <div class="card">
+        <div class="card-title navy">📡 6月 勉強会Zoomリンク</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">6/14</div>
+            <div class="step-content">
+              <a href="https://us06web.zoom.us/j/82431432914?pwd=kAauiOd6aIYu9tpFmWkHWBXptXjJsB.1" target="_blank" style="color:var(--navy);font-weight:700;">Zoom 6/14 20:00〜 →</a>　ID: 824 3143 2914 ／ PW: 410922
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">6/21</div>
+            <div class="step-content">
+              <a href="https://us06web.zoom.us/j/81560419476?pwd=i6m54agOccDtynvDb8LfzbEv0bRFp0.1" target="_blank" style="color:var(--navy);font-weight:700;">Zoom 6/21 20:00〜 →</a>　ID: 815 6041 9476 ／ PW: 380849
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">6/28</div>
+            <div class="step-content">
+              <a href="https://us06web.zoom.us/j/88437368527?pwd=GJyzxgSMzrScpYC2qbiGV6uUKKlJDL.1" target="_blank" style="color:var(--navy);font-weight:700;">Zoom 6/28 20:00〜 →</a>　ID: 884 3736 8527 ／ PW: 957668
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 15. 決済リンク・支払い案内 ===== -->
+    <div id="sec-payment" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#EBF7F1;">💳</div>
+        <div>
+          <h2>決済リンク・支払い案内</h2>
+          <div class="s-desc">Google Meetのチャット欄にそのままコピペして送付</div>
+        </div>
+      </div>
+
+      <div class="info-box" style="background:#FFF3CD;border-left:4px solid #B8720A;color:#5a3a00;margin-bottom:20px;">
+        ⚠️ <b>このページの情報は社外・相談者への画面共有NG です。決済URLはGoogle MeetのチャットかLINEでのみ送付してください。</b>
+      </div>
+
+      <!-- 決済リンク -->
+      <div class="card">
+        <div class="card-title coral">🔗 決済リンク（クリックで確認・コピペ可）</div>
+        <div class="info-box green" style="margin-bottom:14px;">
+          🔥 <b>面談中に「入ります！」の意思表示 → Google Meetのチャット欄に該当プランのURLをそのまま貼り付けて送付</b>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <!-- Plan A -->
+          <div style="background:var(--green-light);border-radius:10px;padding:16px 18px;border:1.5px solid #6EA88C;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <span style="background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;margin-right:8px;">Plan A</span>
+                <span style="font-size:14px;font-weight:700;color:var(--navy);">スタンダード　¥298,000</span>
+              </div>
+              <span style="font-size:11px;color:var(--green);font-weight:600;">成約報酬 ¥19,800</span>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--navy);word-break:break-all;margin-bottom:8px;border:1px solid #6EA88C;">
+              https://page.theapps.jp/paid/join/C8hv3G40M25l68f9
+            </div>
+            <a class="link-btn green" href="https://page.theapps.jp/paid/join/C8hv3G40M25l68f9" target="_blank">🔗 Plan A 決済リンクを開く</a>
+          </div>
+
+          <!-- Plan B -->
+          <div style="background:#EEF3FA;border-radius:10px;padding:16px 18px;border:1.5px solid #9DB8D9;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <span style="background:var(--navy-mid);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;margin-right:8px;">Plan B</span>
+                <span style="font-size:14px;font-weight:700;color:var(--navy);">プロ　¥698,000</span>
+              </div>
+              <span style="font-size:11px;color:var(--navy-mid);font-weight:600;">成約報酬 ¥19,800</span>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--navy);word-break:break-all;margin-bottom:8px;border:1px solid #9DB8D9;">
+              https://page.theapps.jp/paid/join/D8hv3G40M25l68f3
+            </div>
+            <a class="link-btn" href="https://page.theapps.jp/paid/join/D8hv3G40M25l68f3" target="_blank">🔗 Plan B 決済リンクを開く</a>
+          </div>
+
+          <!-- Plan C -->
+          <div style="background:var(--purple-light);border-radius:10px;padding:16px 18px;border:1.5px solid #9B7CC8;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <span style="background:var(--purple);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;margin-right:8px;">Plan C</span>
+                <span style="font-size:14px;font-weight:700;color:var(--navy);">プレミアム　¥1,980,000</span>
+              </div>
+              <span style="font-size:11px;color:var(--purple);font-weight:600;">成約報酬 ¥19,800＋¥11,000</span>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--navy);word-break:break-all;margin-bottom:8px;border:1px solid #9B7CC8;">
+              https://page.theapps.jp/paid/join/E8hv3G40M25l68f8
+            </div>
+            <a class="link-btn" style="background:var(--purple);" href="https://page.theapps.jp/paid/join/E8hv3G40M25l68f8" target="_blank">🔗 Plan C 決済リンクを開く</a>
+            <div style="font-size:11.5px;color:var(--purple);margin-top:8px;font-weight:600;">⚠️ 「プレミアムもありますが、ご興味ありますか？」と聞いて、興味ある方にのみ案内</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 決済後の動き -->
+      <div class="card">
+        <div class="card-title green">🔔 決済完了後の流れ（相談者に伝える）</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge green">完了後</div>
+            <div class="step-content">決済完了メールに<b>「会員専用LINE」と「会員サイト」</b>の登録リンクが届く。そちらからすぐに受講開始できる。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge green">開始時期</div>
+            <div class="step-content">「6月から」「7月から」など開始時期の希望がある場合は<b>運営に連絡</b>。会員サイトを開始時まで閲覧できないよう対応できる。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 銀行振込 -->
+      <div class="card">
+        <div class="card-title amber">🏦 銀行振込一括希望の場合</div>
+        <div class="info-box amber" style="margin-bottom:12px;">
+          「後ほど運営よりお振込み先をお送りしますね」と案内してOKです。
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge amber">STEP 1</div>
+            <div class="step-content"><b>1,000円のみクレジットカードで決済</b>（7ヶ月目以降の自動更新用）</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">STEP 2</div>
+            <div class="step-content"><b>残額を銀行振込</b>（Aプランの場合 ¥297,000）<br>
+            振込先：三井住友銀行　福岡支店　普通　8148341　株式会社EAVAL</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">STEP 3</div>
+            <div class="step-content">受講期間満了の<b>30日前までに会員専用LINEへ連絡</b>で7ヶ月目以降の引き落とし停止可能</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="card-title navy" style="margin-bottom:10px;">✉️ 銀行振込案内LINEひな形（コピペ用）</div>
+          <div style="background:#f5f5f5;border-radius:8px;padding:14px 16px;font-size:12.5px;color:var(--navy);line-height:1.9;white-space:pre-wrap;border:1px solid var(--line);">銀行振込一括ご希望とのこと、承知いたしました。
+
+▼銀行振込一括
+【お振込先】三井住友銀行　福岡支店　口座／普通　口座番号／8148341　口座名義／株式会社EAVAL
+【お振込額】542,000円（手数料はご負担お願いいたします）
+
+7ヶ月目以降の自動更新のため、1,000円のみクレジットカード決済いただき、残りを一括で銀行振込いただく形でお願いしております。
+
+▽【クレジットカード決済リンク】
+〜〜（該当プランのURLを貼る）〜〜
+
+▽【クレジットカード決済額】
+1,000円、7ヶ月目以降自動更新
+
+受講期間満了の30日前までに会員専用LINEまでにご連絡いただけましたら、7ヶ月目以降のお引き落としはございませんのでご安心ください。</div>
+        </div>
+      </div>
+
+      <!-- 資料送付ひな形 -->
+      <div class="card">
+        <div class="card-title navy">✉️ 資料送付時LINEひな形（コピペ用）</div>
+        <div style="background:#f5f5f5;border-radius:8px;padding:14px 16px;font-size:12.5px;color:var(--navy);line-height:1.9;white-space:pre-wrap;border:1px solid var(--line);">●●さん、本日は相談会にご参加いただきありがとうございました！
+ご依頼いただきました資料の画像をお送りいたします。
+こちらは●●さん限定の機密情報となりますので、お取り扱いには十分ご注意いただき、お手元のみで保管いただけますようお願いいたします。
+ご検討のお返事をお待ちしております！</div>
+      </div>
+    </div>
+
+    <!-- ===== 16. よくある質問 FAQ ===== -->
+    <div id="sec-faq" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#F5F0FF;">❓</div>
+        <div>
+          <h2>よくある質問 FAQ</h2>
+          <div class="s-desc">相談者からよく出る質問と、スタッフ向け回答例</div>
+        </div>
+      </div>
+
+      <div class="info-box navy" style="margin-bottom:20px;">
+        面談中に出てきた質問をこのページで素早く確認できます。カテゴリで絞り込んで探してください。
+      </div>
+
+      <!-- FAQ絞り込みボタン -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;" id="faq-filters">
+        <button onclick="filterFaq('all')" class="faq-btn active" style="background:var(--navy);color:#fff;border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">すべて</button>
+        <button onclick="filterFaq('payment')" class="faq-btn" style="background:#eee;color:var(--navy);border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">💰 料金・支払い</button>
+        <button onclick="filterFaq('pace')" class="faq-btn" style="background:#eee;color:var(--navy);border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">⏰ 時間・ペース</button>
+        <button onclick="filterFaq('content')" class="faq-btn" style="background:#eee;color:var(--navy);border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">📚 内容・サポート</button>
+        <button onclick="filterFaq('worry')" class="faq-btn" style="background:#eee;color:var(--navy);border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">😟 不安・迷い</button>
+        <button onclick="filterFaq('entry')" class="faq-btn" style="background:#eee;color:var(--navy);border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">📋 入会・手続き</button>
+        <button onclick="filterFaq('change')" class="faq-btn" style="background:#eee;color:var(--navy);border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">🔄 プラン変更</button>
+        <button onclick="filterFaq('other')" class="faq-btn" style="background:#eee;color:var(--navy);border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;">その他</button>
+      </div>
+
+      <div id="faq-list">
+
+        <!-- 料金・支払い -->
+        <div class="faq-item" data-cat="payment">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">分割払いはできますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">お手持ちのクレジットカードの機能でご対応をお願いします。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="payment">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">銀行振込でも支払えますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">はい、一括銀行振込も可能です。その場合は<b style="color:var(--navy);">1,000円のみクレカ決済</b>いただき、残額をお振込いただく形です。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="payment">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">途中でやめることはできますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;"><b style="color:var(--navy);">6ヶ月のメイン期間は途中解約不可</b>です（体調不良等の休会は相談可）。7ヶ月目以降の継続は、メイン期間満了30日前までに会員専用LINEへご連絡いただければ停止できます。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="payment">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">高いと思うのですが…</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">おっしゃる通り、決して安くはありません。ただ、この金額で得られるサポートの質・量・期間を考えると、他のスクールと比べていただくと納得いただける方が多いです。一緒に考えさせてください。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 時間・ペース -->
+        <div class="faq-item" data-cat="pace">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">忙しくても続けられますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">会社員・主婦の方も多く、自分のペースで進められる設計です。隙間時間でも学べるコンテンツが揃っています。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="pace">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">どのくらいで成果が出ますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">個人差はありますが、<b style="color:var(--navy);">早い方は1〜2ヶ月で成果が出ています。</b>3〜6ヶ月で変化を感じる方が多いです。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="pace">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">どれくらい時間を確保すればいいですか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;"><b style="color:var(--navy);">週3〜5時間</b>を目安にしていただくと着実に進められます。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 内容・サポート -->
+        <div class="faq-item" data-cat="content">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">他のスクールと何が違うんですか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">一番の違いは<b style="color:var(--navy);">講師の多さと質</b>です。菅野さんが直接会って選んだ認定講師が揃っており、ジャンルに合った専門家に見てもらえます。また<b style="color:var(--navy);">分析のプロが専門講師として在籍しているスクールは他にはない</b>と思います。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="content">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">菅野AIってなんですか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">菅野さんのYouTubeチャンネルの動画をすべて学習させた<b style="color:var(--navy);">BAKUHATSUオリジナルAI</b>です。菅野さんの知見をいつでも引き出せる独自ツールで、生徒さん限定で使い放題です。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="content">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">アドバイス会は何人まで参加できますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">講師1名に対して<b style="color:var(--navy);">最大生徒6名</b>です。タイミングによっては1対1になることもあります。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="content">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">専属講師は選べますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;"><b style="color:var(--navy);">Bプランは指名不可</b>ですが、あなたにぴったりの講師をマッチングするのでご安心ください。希望がある場合は運営に特別にお伝えすることは可能ですが、お約束はできません。<b style="color:var(--navy);">Cプランは選べます。</b>Bプランは2ヶ月ごとに講師チェンジ可能。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 不安・迷い -->
+        <div class="faq-item" data-cat="worry">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">初心者でも大丈夫ですか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">もちろんです！ゼロからスタートした方も多く、初心者向けに丁寧なサポートが用意されています。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="worry">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">家族に相談してからにしたいのですが…</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">ぜひご相談ください！ご家族への説明に使いやすい資料もご用意できます。後ほどLINEでお送りしますね。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="worry">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">今すぐ決めなければいけませんか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">いいえ、ご検討いただく時間は取っていただけます。ただ、3期生の募集には定員・期間がありますので、早めのご判断をおすすめしています。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 入会・手続き -->
+        <div class="faq-item" data-cat="entry">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">入会後すぐに始められますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">決済完了後、速やかに会員サイトへのアクセス情報をお送りします。開始時期のご希望があれば運営にお知らせください。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="entry">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">月の途中で入った場合はいつからスタートになりますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">6/1〜6/15入会 → 6/1スタート扱い（専属スタートは6/16〜）。5/16〜5/31入会 → 6/1スタート扱い（専属スタートも6/1〜）。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- プラン変更 -->
+        <div class="faq-item" data-cat="change">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">メイン期間中にプランを変更できますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">
+                ✅ A→B アップグレード可（月按分追加料金あり）<br>
+                ❌ B→A ダウングレード不可（メイン期間中）<br>
+                ❌ →C プレミアムへの変更不可<br>
+                変更は入会後2〜4ヶ月目が対象です。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="change">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">7ヶ月目以降にプランを変更できますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">グレードアップは<b style="color:var(--navy);">約3ヶ月に1回のキャンペーン時</b>に可能です。ダウングレードはいつでも可能で、希望月の前々月末日までに運営お問い合わせフォームからご連絡ください。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- その他 -->
+        <div class="faq-item" data-cat="other">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">社内・チームで共有できますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;">1契約での社内共有・運営チーム共有はNGです。ただし<b style="color:var(--navy);">同一世帯（同居の家族）であればシェア可能</b>です（最大2名まで）。カップルYouTuberなどは状況により要相談で運営が確認します。2人目〜3人目は30%引きのスタッフ割があります。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="other">
+          <div style="background:var(--white);border-radius:10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);overflow:hidden;">
+            <div style="padding:14px 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--amber-light);color:var(--amber);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">Q</span>
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy);">複数チャンネルを持っていますが、全部対応してもらえますか？</div>
+            </div>
+            <div style="padding:0 18px 14px;display:flex;gap:12px;align-items:flex-start;">
+              <span style="background:var(--green-light);color:var(--green);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;margin-top:2px;">A</span>
+              <div style="font-size:13px;color:var(--gray);line-height:1.7;"><b style="color:var(--navy);">チャンネル数の制限はありません。</b>おひとりあたりの価格です。</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /faq-list -->
+
+      <script>
+        function filterFaq(cat) {
+          document.querySelectorAll('.faq-item').forEach(function(el) {
+            el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'block' : 'none';
+          });
+          document.querySelectorAll('.faq-btn').forEach(function(btn) {
+            btn.style.background = '#eee';
+            btn.style.color = 'var(--navy)';
+          });
+          event.currentTarget.style.background = 'var(--navy)';
+          event.currentTarget.style.color = '#fff';
+        }
+      </script>
+
+    </div>
+
+
+    <div id="sec-closing_flow" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#FFF0EC;">🏆</div>
+        <div>
+          <h2>面談10STEPフロー</h2>
+          <div class="s-desc">事前準備からクロージング・決済まで、成約につながる進め方</div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h3>🔑 大前提：問題は「解決しない」</h3>
+        <p>
+          個別相談の役割は<b>「課題を一緒に明確にする場所」</b>であって、<b>「課題を解決する場所」ではありません。</b><br>
+          課題の解決はBAKUHATSUで最短・最速でできることを伝えるのが目的です。<br>
+          <b>講師の方は特に注意：</b>改善点がわかっても全部は伝えない。「もっと聞きたい」と思わせることが成約につながります。
+        </p>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--navy);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 1</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">事前準備 ― スタート前に相談者さんを知る</div>
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge coral">チャンネル</div>
+            <div class="step-content">
+              <b>相談者さんのYouTubeチャンネルを必ずリサーチする</b><br>
+              改善点・良い点を事前にピックアップ。<b>まず褒めることがアイスブレイクになる。</b><br>
+              <span style="color:var(--coral);font-size:12px;font-weight:600;">💡 後半まで視聴した「再生バー」をそのまま残しておくと「見てくれたんだ」と伝わる</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">資料確認</div>
+            <div class="step-content">フォーム情報をもとにした数値資料がある場合は事前確認。<b>提示するタイミング・提示するか否か</b>が成約率に影響する（STEP 7参照）</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">プラン確認</div>
+            <div class="step-content">何期生かによってプラン内容が変わる。<b>必ず最新の資料を確認</b>してから面談に臨む。不明点は事前に運営へ確認・グループチャットで共有</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--navy);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 2</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">アイスブレイク ― 話しやすい雰囲気づくり</div>
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">時間確認</div>
+            <div class="step-content">
+              <b>「今日は何分くらいお時間ありますか？」</b>と最初に聞く<br>
+              出かける予定・仕事・別ミーティングを把握して面談の構成を組み立てる
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">地域トーク</div>
+            <div class="step-content">
+              住んでいる場所を聞くときは自分も伝える。どこでも<b>「ラッキーですね！」に変換</b><br>
+              東京・福岡 → BAKUHATSU Meetリアルイベントの話 ／ 関西・名古屋・北海道 → 講師が多いエリア ／ その他 → 全国展開予定の話
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--navy);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 3</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">信頼構築 ―「この人は安心できる」と思ってもらう</div>
+        </div>
+        <div class="info-box navy" style="margin-bottom:12px;">
+          菅野学長の勉強会に参加したのに知らない人が出てくる → <b>不信感からスタート</b>しやすい。スピード感を持って信頼を勝ち取ることが重要。
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge green">OK</div>
+            <div class="step-content">
+              <b>「決めつけない共感」で自己開示する</b><br>
+              「お子さんいるんですね！うちもいるんですよ、〇才になるんです」<br>
+              「猫チャンネル → 猫ちゃんいるんですか？かわいいですね、うちも猫が…」<br>
+              <span style="font-size:12px;color:var(--green);">聞いた事実だけで共感する</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">NG</div>
+            <div class="step-content">
+              <b>決めつけはしない</b><br>
+              「結婚してる → 子供いる」「子供いる → パートナーがいる」などの思い込み<br>
+              「どんなお仕事しているんですか？」← 働いているという決めつけになる場合も
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--coral);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 4</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">悩みの深掘り ― 本当の悩みを引き出す</div>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div style="background:#F4F6F8;border-radius:10px;padding:14px 16px;border:1.5px solid var(--line);">
+            <div style="font-size:11px;font-weight:700;color:var(--gray-light);margin-bottom:6px;">最初に出てくる悩み</div>
+            <div style="font-size:14px;font-weight:700;color:var(--gray);margin-bottom:6px;">表面的な悩み</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.7;">恥ずかしくて無意識に隠している。嘘をつく場合も多い。これが本当の悩みとは<b>全く別のもの</b>である場合が多い</div>
+          </div>
+          <div style="background:var(--coral-light);border-radius:10px;padding:14px 16px;border:1.5px solid #F2C4B5;">
+            <div style="font-size:11px;font-weight:700;color:var(--coral);margin-bottom:6px;">対話の中で見つかる</div>
+            <div style="font-size:14px;font-weight:700;color:var(--coral);margin-bottom:6px;">本当の悩み</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.7;"><b>深層心理の部分</b>を見つけることが成約への鍵。最初の悩みと全く違うケースを常に想定する</div>
+          </div>
+        </div>
+        <div class="card-title amber" style="margin-top:4px;">本音を引き出すコツ</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge amber">コツ①</div>
+            <div class="step-content"><b>無言を恐れない。</b>相手が考えている時間は待つ。「大丈夫ですよ」という表情をキープ</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">コツ②</div>
+            <div class="step-content"><b>自分自身の話もしながら警戒心を解く</b></div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">コツ③</div>
+            <div class="step-content"><b>焦らず、相手のペースで話を聞く</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--navy);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 5</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">見極め ― ご案内しない基準を知る</div>
+        </div>
+        <div class="info-box amber" style="margin-bottom:12px;">
+          ⚠️ 以下に該当する方にはBAKUHATSUの紹介をしません。講師紹介も会員サイトも見せません。
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">NG①</div>
+            <div class="step-content"><b>18歳以下の方（今回の個別相談への参加・入会ともにお断り）</b><br><span style="font-size:12px;color:var(--gray);">年齢確認できた場合は丁重にお断りください。保護者同意があっても今回は対象外です。</span></div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">NG②</div>
+            <div class="step-content">収入がなく貯金もない状態で生活に困っている方</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">NG③</div>
+            <div class="step-content">借金がある方（住宅ローン等を除く）</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">NG④</div>
+            <div class="step-content">高圧的・怒りっぽい方（スクールの雰囲気・担当講師への影響）</div>
+          </div>
+        </div>
+        <div class="info-box navy" style="margin-top:12px;">
+          対応方法：悩み相談には乗り、簡単にアドバイスして「頑張ってくださいね、応援しています」で終了。BAKUHATSUの紹介はしない。
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--coral);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 6</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">価値提示 ― 知識は全部出さない</div>
+        </div>
+        <div class="info-box coral" style="margin-bottom:12px;">
+          🔑 <b>課題を解決するのではなく、「課題がわかっている」ことを示す。</b><br>
+          解決策はBAKUHATSUに入れば得られる、という流れにする。
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge coral">伝え方</div>
+            <div class="step-content">
+              「パッと見ただけで〇箇所の改善点が今私の頭の中に浮かんでいます」<br>
+              「全てはここではお伝えできないのですが、一部お答えすると…」<br>
+              <span style="color:var(--coral);font-size:12px;font-weight:600;">→ 改善点のうち一部だけ伝える。具体的な数字と共に示すことで信頼につながる</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">狙い</div>
+            <div class="step-content">「もっと聞きたい」と思わせる → <b>BAKUHATSUに入れば「もっと深く学べる」「課題が解決できる」</b>と伝える</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--navy);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 7</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">資料提示 ― タイミングと見せるか否かが重要</div>
+        </div>
+        <div class="grid-2">
+          <div style="background:#F4F6F8;border-radius:10px;padding:14px 16px;border:1.5px solid var(--line);">
+            <div style="font-size:11px;font-weight:700;color:var(--gray-light);margin-bottom:6px;">早めに見せない方がいいタイプ</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.7;">厳しい数字やロードマップを最初に見ると<br>→ 諦めてしまう<br>→ やる気をなくす<br>→ YouTubeへの希望がなくなる</div>
+          </div>
+          <div style="background:var(--green-light);border-radius:10px;padding:14px 16px;border:1.5px solid #6EA88C;">
+            <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:6px;">早めに見せた方がいいタイプ</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.7;">マインド面の相談は不要で<br>→ 何をしたらどうなるのか<br>→ 何ヶ月後にどんな成果か<br>を真っ先に知りたいタイプ</div>
+          </div>
+        </div>
+        <div class="note-box">💡 資料を信頼構築に使う必要がある場合はSTEP 3のタイミングに前倒しすることもある。相手のタイプを見極めて柔軟に対応。</div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--navy);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 8</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">未来を見せる</div>
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">講師紹介</div>
+            <div class="step-content">自己紹介リンクを見せて、<b>自分より詳しい講師がたくさんいること</b>を伝える。各ジャンルの講師同士が横でつながっている最高の環境をアピール</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">カリキュラム</div>
+            <div class="step-content">会員サイト・カレンダーを見せて<b>「毎日何かが行われているアクティブな環境」</b>であることをアピール。どのタイミングでスキルが身につくか説明</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">具体的数字</div>
+            <div class="step-content">「何ヶ月で改善できるか」の目安を伝える（確約はしない）<br>
+            <span style="font-size:12px;color:var(--navy);">講師 → 具体的アドバイス ／ 生徒 → 体験談 ／ スタッフ → 見てきた実績</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 9 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--coral);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 9</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">クロージング</div>
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge coral">①</div>
+            <div class="step-content">「<b>どうですか？気になりますか？</b>」と聞く</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">②</div>
+            <div class="step-content">何を知りたいか・もう一度見たいかを確認：スクール内容 ／ 講師 ／ プラン詳細</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">③</div>
+            <div class="step-content"><b>相手が知りたいことから先に案内する</b></div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">④</div>
+            <div class="step-content">「<b>どのプランに入りたいと思いますか？</b>」→ 自分で選んでもらう</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">⑤</div>
+            <div class="step-content">迷っている方には「<b>あなたにおすすめはこのプランです</b>」と提案。まずはスタンダードでBAKUHATSUを体験してみることをすすめる</div>
+          </div>
+        </div>
+        <div class="info-box green" style="margin-top:12px;">
+          💡 <b>プラン案内の考え方：</b>Bプランが基本おすすめだが「まずAから入って、良いなと思ったらBに上げられますよ」という案内も有効。AからBへの<b>差額アップグレードが可能</b>なので「まずAから」と安心して案内できる。
+        </div>
+      </div>
+
+      <!-- STEP 10 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--green);color:#fff;font-size:12px;font-weight:900;padding:4px 14px;border-radius:20px;">STEP 10</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">決済案内 ― 面談中に決済まで完了させる</div>
+        </div>
+        <div class="highlight-box" style="margin-bottom:14px;">
+          <h3>🔥 「考えます」で終わると入会率が大幅に下がる</h3>
+          <p>持ち帰ると「やらない理由」を探してしまう。<b>プランが決まったらその場でGoogle Meetのチャットに決済リンクを送り、決済まで完了してもらうのが最も成約率が高い。</b></p>
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge green">即決</div>
+            <div class="step-content">
+              プランが決まったら<b>Google Meetのチャットに決済リンクを即送付</b><br>
+              「こちらからお手続きいただけます！」と一声かけながら面談を続ける
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">家族相談</div>
+            <div class="step-content">
+              「いつご主人（奥様）に相談できそうですか？」<br>
+              「いつまでに調整できそうですか？」と<b>相手自身に期限を決めてもらう</b><br>
+              「<b>○月○日の○時までにLINEにご連絡いただけると担当者に伝えておきますね</b>」と具体的な約束にする<br>
+              <span style="color:var(--coral);font-size:12px;font-weight:600;">⚠️「また連絡くださいね」では連絡は来ない</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">スタート先</div>
+            <div class="step-content">
+              引っ越し・留学・入院など事情がある方 → <b>時期を決めてあげないと動けない</b><br>
+              「何月からスタートできそうですか？」→ <b>先に決済してもらい講師枠を確保</b><br>
+              「先にお支払いいただいて、講師を事前に確保しておきますね」
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">支払い</div>
+            <div class="step-content">
+              <b>一括払い限定。</b>分割を強くすすめない。<br>
+              どうしても必要な場合は「ご自身のクレジットカードの分割機能をご案内」という形で「そういう方法もあります」程度に留める
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 相談者3パターン -->
+      <div class="card">
+        <div class="card-title purple">👥 相談者の3パターン（進め方が変わる）</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:#FAFBFD;border-radius:8px;padding:14px 16px;border-left:4px solid var(--gray-light);">
+            <div style="font-size:12px;font-weight:700;color:var(--gray-light);margin-bottom:4px;">パターン①</div>
+            <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px;">悩みに気づいていない方</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.7;">最初に出てくる悩みは本当の悩みと全く別のものである場合が多い。対話の中で深い悩みを引き出す必要がある。</div>
+          </div>
+          <div style="background:var(--coral-light);border-radius:8px;padding:14px 16px;border-left:4px solid var(--coral);">
+            <div style="font-size:12px;font-weight:700;color:var(--coral);margin-bottom:4px;">パターン②</div>
+            <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px;">悩みがある程度明確な方</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.7;">講師：改善点のみを伝え、BAKUHATSUで「解決できる」ことを伝える（<b>改善方法は伝えない</b>）<br>生徒・サポ：「解決できる環境が整っている」ことを伝える</div>
+          </div>
+          <div style="background:var(--green-light);border-radius:8px;padding:14px 16px;border-left:4px solid var(--green);">
+            <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px;">パターン③</div>
+            <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px;">改善点がわかっている方（企業・法人に多い）</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.7;">スクールで解決できるか最終確認したいタイプ。<b>30分程度でクロージングとなる場合も。</b>「何を知りたいか」を早期に把握し、状況に応じて進め方をカット</div>
+          </div>
+        </div>
+        <div class="note-box">💡 手順通りに進めることにこだわらない方がうまくいきます。相手（視聴者）が何を求めているのかを早期に把握することが重要です。</div>
+      </div>
+
+    </div>
+
+    <!-- ===== 成約率アップ② トーク例 ===== -->
+    <div id="sec-closing_talk" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#FFF8EC;">💡</div>
+        <div>
+          <h2>トーク例</h2>
+          <div class="s-desc">「今日決めなくていいですか？」など、よくある断りへの返し方</div>
+        </div>
+      </div>
+
+      <div class="info-box coral">
+        🔑 <b>背中は押す。でも押し売りはしない。</b><br>
+        自分自身の経験や、見てきた生徒さんの話を交えて「あなたならではの一言」を添えるのが最も響きます。
+      </div>
+
+      <!-- 今日決めなくていいですか -->
+      <div class="card">
+        <div class="card-title coral">😟「今日決めなくてもいいですか？」への返し</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">STEP 1</div>
+            <div class="step-content">
+              <b>まず持ち帰りを尊重する</b><br>
+              「もちろん大丈夫です。大事な決断なのでしっかり考えていただきたいです」<br>
+              「ご家族とも相談されたい方も多いので、無理に今日決めていただく必要はありません」
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge coral">STEP 2</div>
+            <div class="step-content">
+              <b>持ち帰りのデメリットを伝える</b><br>
+              「ただ一点だけお伝えすると、考える時間が長くなるほど『やらない理由』が見つかりやすくなる傾向があります」<br>
+              「『やりたい』と思った今の熱量が、一番行動に移しやすいタイミングでもあります」<br>
+              「迷っているということは少なくとも興味はあるということなので、何が引っかかっているのか今この場で一緒に整理させてください」
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- お金への抵抗 -->
+      <div class="card">
+        <div class="card-title amber">💸 お金を使うことに抵抗・不安がある方へ</div>
+        <div class="msg-card">
+          <div class="msg-header" style="background:var(--amber);">切り返しトーク例</div>
+          <div class="msg-body">「お金を払うのって勇気がいりますよね」
+「お金を払うからには使い倒して一緒に成果を出していきましょう」
+「支払ったから頑張らなきゃと思い、行動力が上がるってことありませんか？」</div>
+        </div>
+      </div>
+
+      <!-- 自己投資未経験・別スクール失敗 -->
+      <div class="card">
+        <div class="card-title navy">📚 自己投資したことがない・別スクールで失敗した方へ</div>
+        <div class="msg-card">
+          <div class="msg-header" style="background:var(--navy-mid);">切り返しトーク例</div>
+          <div class="msg-body">「経験や学びにお金を使うことは価値があることだと思います」
+「夢を叶えるために、自分自身に投資することも必要ではないでしょうか」
+「他スクールからBAKUHATSUに乗り換えた方もたくさんいらっしゃいます」
+（※本当にいらっしゃいます！）</div>
+        </div>
+      </div>
+
+      <!-- お子さんがいる方 -->
+      <div class="card">
+        <div class="card-title green">👶 ヒアリングでお子さんがいることがわかった方へ</div>
+        <div class="msg-card">
+          <div class="msg-header" style="background:var(--green);">切り返しトーク例</div>
+          <div class="msg-body">「今●●さんがYouTubeを学びたいと思っていることが素晴らしいことですよね」
+「お子さんが勉強したいと言ったらどうしますか？ドリルを買ってあげたり、塾に行かせてあげませんか？」
+「学びたいという気持ちを大事に、良い環境を作ってあげませんか？」</div>
+        </div>
+        <div class="note-box">⚠️「お子様はいますか？」などは無理に聞かない。ヒアリングで自然に出てきた場合のみ使う。</div>
+      </div>
+
+      <!-- 独学で頑張ろうと迷っている方 -->
+      <div class="card">
+        <div class="card-title purple">🤔「自分で頑張ってみようかな」と迷っている方へ</div>
+        <div class="msg-card">
+          <div class="msg-header" style="background:var(--purple);">切り返しトーク例</div>
+          <div class="msg-body">「独学で結果を出される方ももちろんいらっしゃいます。
+ただ、独学の一番のリスクは『何が正解か分からないまま時間だけが過ぎていくこと』です」
+
+「半年・1年と試行錯誤されている間に、伸びている人はすでに収益化のフェーズに入っているということが実際によく起こります」
+
+「ご自身のペースで進められるサポート体制もありますので、『頑張れるかな』という不安があっても伴走できる仕組みは整っています」
+
+「もちろん最終的に決めるのは●●さんご自身です。ご自身が一番納得できる形でスタートを切っていただければと思います」</div>
+        </div>
+      </div>
+
+      <!-- 自信を持ってすすめる根拠 -->
+      <div class="card">
+        <div class="card-title green">✅ 自信を持っておすすめできる根拠</div>
+        <div class="info-box green" style="margin-bottom:0;">
+          しっかり行動してくれたら6ヶ月で成果が出るシステムを作っている。<br>
+          <b>行動できる方は皆さん成果を出し、継続されている。</b><br>
+          だから自信を持って「おすすめです」と伝えてください。
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 成約率アップ③ その他のルール ===== -->
+    <div id="sec-closing_rules" class="section">
+      <div class="section-header">
+        <div class="s-icon" style="background:#FFF0EC;">⚠️</div>
+        <div>
+          <h2>その他のルール</h2>
+          <div class="s-desc">やってはいけないこと・必ず伝えること・担当者の心構え</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="border-left-color:#c0392b;">🚫 絶対にやってはいけないこと（3大鉄則）</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">NG①</div>
+            <div class="step-content">
+              <b>「必ず成果が出る」「必ず達成できる」などの確約・保証は絶対にしない</b>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">NG②</div>
+            <div class="step-content">
+              <b>押し売りは絶対にしない。</b>背中は押すが、無理強いはしない
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge" style="background:#c0392b;">NG③</div>
+            <div class="step-content">
+              <b>菅野学長のブランディングを守る。</b>菅野さんの名前を背負っているスタッフであるという自覚を持つ
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title coral">📢 面談中に必ず伝えること（2点セット）</div>
+        <div class="grid-2">
+          <div style="background:var(--coral-light);border-radius:10px;padding:16px;border:1.5px solid #F2C4B5;text-align:center;">
+            <div style="font-size:28px;margin-bottom:8px;">①</div>
+            <div style="font-size:14px;font-weight:700;color:var(--coral);margin-bottom:6px;">7ヶ月目以降は<br>自動更新であること</div>
+            <div style="font-size:12px;color:var(--gray);line-height:1.6;">最初に伝えないとトラブルの原因になります</div>
+          </div>
+          <div style="background:var(--green-light);border-radius:10px;padding:16px;border:1.5px solid #6EA88C;text-align:center;">
+            <div style="font-size:28px;margin-bottom:8px;">②</div>
+            <div style="font-size:14px;font-weight:700;color:var(--green);margin-bottom:6px;">解約はいつでも<br>できること</div>
+            <div style="font-size:12px;color:var(--gray);line-height:1.6;">期間満了日の30日前までに運営へ連絡でOK。このセットで安心していただける</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title purple">⚠️ Cプラン（プレミアム）案内のルール</div>
+        <div class="info-box purple" style="margin-bottom:12px;">
+          <b>「プレミアムもありますが興味ありますか？」と聞いて、興味がある方だけに詳細を案内する。全員に紹介しない。</b>
+        </div>
+        <div class="grid-2">
+          <div style="background:#F4F6F8;border-radius:8px;padding:12px 14px;border:1px solid var(--line);">
+            <div style="font-size:11px;font-weight:700;color:var(--gray-light);margin-bottom:4px;">全員に紹介しない理由①</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.65;">多くの方は手が届かない価格のため、BAKUHATSU自体を諦めてしまう可能性がある</div>
+          </div>
+          <div style="background:#F4F6F8;border-radius:8px;padding:12px 14px;border:1px solid var(--line);">
+            <div style="font-size:11px;font-weight:700;color:var(--gray-light);margin-bottom:4px;">全員に紹介しない理由②</div>
+            <div style="font-size:12.5px;color:var(--gray);line-height:1.65;">プレミアムの良さを聞くと、A・Bプランが劣って見えてしまう可能性がある</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title amber">🪞 担当者の立場別の強みを活かす</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge amber">講師陣</div>
+            <div class="step-content">チャンネルを見て改善点がわかる。<b>悩みを解決してしまわないこと</b>が最重要。「何を直せばよいかがわかる」ことのみ伝え「自分でなんとかなりそう」とならないよう注意</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">成果者・生徒</div>
+            <div class="step-content">自分の体験をもとにBAKUHATSUの素晴らしさを伝える。<b>どんな状況からどれくらいの期間でどういう成果が出たかを具体的な数値とともに</b>見せる</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">スタッフ・サポーター</div>
+            <div class="step-content">講師陣との関わりや成果者を見てきた経験で伝える。どんな講師・生徒がいて、どんなコンテンツがあるか、生徒からどういう声があるかを伝える</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title navy">📋 面談前・環境チェックリスト</div>
+        <div class="info-box navy" style="margin-bottom:12px;">
+          第一印象が信頼感に直結します。面談開始5〜10分前に必ず確認してください。
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-badge navy">接続</div>
+            <div class="step-content">Google Meetのリンクに<b>問題なく入れるか</b>事前に確認</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">カメラ</div>
+            <div class="step-content"><b>暗くなりすぎていないか・逆光になっていないか</b>確認。顔が暗い場合は光源を正面に移動</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">マイク</div>
+            <div class="step-content">音声がちゃんと聞こえるか確認。背景に異常な雑音がないかチェック</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge navy">背景</div>
+            <div class="step-content">散らかっていないか・ノイズになるものがないか確認</div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge amber">服装</div>
+            <div class="step-content">
+              スーツ不要だが<b>ポロシャツ・襟付きシャツなど清潔感があるものがおすすめ</b>（立山が実感として成約率に影響することがあると感じている部分）。<b>白っぽい服</b>が画面映りが良い場合が多い
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+</div><!-- /layout -->
+
+<script>
+  function showSection(id) {
+    // hide all sections
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    // show target
+    document.getElementById('sec-' + id).classList.add('active');
+    // update nav
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    // scroll top
+    document.querySelector('.main').scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
